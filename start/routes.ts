@@ -1,32 +1,20 @@
-import { middleware } from '#start/kernel'
 import router from '@adonisjs/core/services/router'
 import RegistrationsController from '#controllers/registrations_controller'
 
-// Home
-router.on('/').render('pages/home').as('home')
-
-// Auth (unchanged)
-router
-  .group(() => {
-    router.get('signup', '#controllers/new_account_controller.create')
-    router.post('signup', '#controllers/new_account_controller.store')
-
-    router.get('login', '#controllers/session_controller.create')
-    router.post('login', '#controllers/session_controller.store')
-  })
-  .use(middleware.guest())
-
-router
-  .group(() => {
-    router.post('logout', '#controllers/session_controller.destroy')
-  })
-  .use(middleware.auth())
-
-// CRUD
+// 📄 List (Read all)
 router.get('/registrations', [RegistrationsController, 'index'])
+
+// ➕ Create form page
+router.get('/registrations/create', [RegistrationsController, 'create'])
+
+// 💾 Store new data
 router.post('/registrations', [RegistrationsController, 'store'])
 
+// ✏️ Edit form page
 router.get('/registrations/:id/edit', [RegistrationsController, 'edit'])
+
+// 🔄 Update data
 router.post('/registrations/:id/update', [RegistrationsController, 'update'])
 
+// 🗑️ Delete data
 router.get('/registrations/:id/delete', [RegistrationsController, 'destroy'])
